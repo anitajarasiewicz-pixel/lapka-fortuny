@@ -501,13 +501,13 @@ const defaults=()=>[
  M('d-nuty','daily','nauka','Runy na pięciolinii','Powtórka czytania nut (15 minut)',100),
  M('d-kroki','daily','ruch','Patrol po włościach','4000 kroków',100),
  M('d-if','daily','ruch','Pieczęć spiżarni','Intermittent fasting (IF)',100),
- M('w-chinski','weekly','nauka','Mowa smoków','Chiński 3× po min. 1 h',800,3),
- M('w-harfa','weekly','nauka','Pieśń barda','Harfa 4× po min. 1,5 h',800,4),
- M('w-silownia','weekly','ruch','Kuźnia siły','Siłownia 3×',800,3),
+ M('w-chinski','weekly','nauka','Mowa smoków','Chiński 3× po min. 1 h',300,3,true),
+ M('w-harfa','weekly','nauka','Pieśń barda','Harfa 4× po min. 1,5 h',200,4,true),
+ M('w-silownia','weekly','ruch','Kuźnia siły','Siłownia 3×',300,3,true),
  M('w-bialko','weekly','ruch','Prowiant wojownika','Białko min. 100 g dziennie przez 5 dni w tygodniu',600,5),
  M('w-podlogi','weekly','porzadek','Polowanie na Smoka Kurzu','Odkurzanie i mycie podłóg w całym domu',600),
  M('w-lazienka','weekly','porzadek','Bestia z kafelków','Sprzątanie łazienki',600),
- M('w-rozdzialy','weekly','nauka','Pięć zwojów','Czytanie 5 rozdziałów',500,5),
+ M('w-rozdzialy','weekly','nauka','Pięć zwojów','Czytanie 5 rozdziałów',100,5,true),
  M('w-pomiary','weekly','ruch','Księga kronikarza','Pomiary ciała i wagi',500),
  M('w-spacer','weekly','ruch','Ścieżka wędrowca','Dłuższy spacer / regeneracja',500),
  M('w-trudne','weekly','nauka','Rewanż z bossem','Powtórka trudnych rzeczy z tygodnia',400),
@@ -532,7 +532,7 @@ const upgrade=r=>({name:['Papu','Uczta Łowczyni'].includes(r.name)?FEAST:r.name
 /* poprzednie nazwy: nietknięte misje dostają nowe, ręcznie zmienione zostają */
 const OLD={"d-twarz": ["Pielęgnacja twarzy", "Tarcza z kremu: cera +10 do obrony"], "d-czyt": ["Czytanie min. 15 min", "Kwadrans w cudzym świecie, bez scrolla"], "d-nuty": ["Powtórka czytania nut (15 min)", "Rozszyfruj runy na pięciolinii"], "d-kroki": ["4000 kroków", "Patrol po włościach"], "d-if": ["Intermittent fasting (IF)", "Kuchnia zamknięta, strażniczka nieugięta"], "w-chinski": ["Chiński 3× po min. 1h", "Negocjacje ze smokiem w jego języku"], "w-harfa": ["Harfa 4× po min. 1,5h", "Struny w dłoń, bardzie"], "w-silownia": ["Siłownia 3×", "Żelazo samo się nie podniesie"], "w-bialko": ["Białko 5× w tygodniu min. 100 g/dzień", "Paliwo dla wojowniczki, pięć dni z setką"], "w-podlogi": ["Odkurzanie i mycie podłóg w całym domu", "Boss tygodnia: Smok Kurzu"], "w-lazienka": ["Sprzątanie łazienki", "Wypędź bestię z kafelków"], "w-rozdzialy": ["Czytanie 5 rozdziałów", "Pięć zwojów do kolekcji"], "w-pomiary": ["Pomiary ciała i wagi", "Kronikarka liczy, nie ocenia"], "w-spacer": ["Dłuższy spacer / regeneracja", "Nawet bohaterki siadają przy ognisku"], "w-trudne": ["Powtórka trudnych rzeczy z tygodnia", "Rewanż z tym, co stawiało opór"], "w-notatka": ["Notatka / streszczenie z czytania", "Spisz łupy, zanim uciekną z głowy"], "w-martwa": ["Porządek w „martwej strefie”", "Ekspedycja na krzesło z ubraniami i okolice"], "w-cyfrowy": ["Cyfrowy porządek", "Wygnaj 400 zrzutów ekranu"], "m-sylwetka": ["Cel sylwetkowy: trend w dół", "Średnia waga, obwody lub % BF lecą w dół"], "m-chinski": ["Ukończenie paczki ćwiczeń z chińskiego", "Cała paczka rozbita w pył"], "m-harfa": ["Checkpoint na harfie", "Występ przed radą starszych (albo nagranie)"], "m-lodowka": ["Mycie lodówki 1×", "Zajrzyj w otchłań. Otchłań ma słoik"], "m-posciel": ["Zmiana pościeli 2×", "Świeże leże, lepszy sen (500 EXP za sztukę)"], "m-ksiazka": ["Ukończenie 1 książki", "Od okładki do okładki"], "m-ruch": ["Kamień milowy z ruchu", "Nowy rekord, dystans albo pierwsze „o, umiem”"], "m-szafa": ["Przegląd szafy / kosmetyków", "Przeterminowane artefakty idą precz"], "m-glebokie": ["1 głębokie sprzątanie wybranego miejsca", "Loch do wyboru, chwała gwarantowana"]};
 const rename=m=>{const o=OLD[m.id],n=o&&m.name===o[0]&&m.sub===o[1]&&defaults().find(d=>d.id===m.id);return n?{...m,name:n.name,sub:n.sub}:m};
-const fresh=()=>({v:1,season:{n:1,start:weekKey(),ts:0},rewards:{10:reward(0),20:reward(100),30:reward(200),40:reward(300)},missions:defaults(),ledger:[],claimed:{},pastDays:[],history:[],journal:[],exercises:[],groups:[],cardio:[],yoga:[],protein:[],seeded:false,seeded2:false,seeded3:false,workouts:[],rescue:0,fast:[],fastH:8,undo:[]});
+const fresh=()=>({v:1,season:{n:1,start:weekKey(),ts:0},rewards:{10:reward(0),20:reward(100),30:reward(200),40:reward(300)},missions:defaults(),ledger:[],claimed:{},pastDays:[],history:[],journal:[],exercises:[],groups:[],cardio:[],yoga:[],protein:[],seeded:false,seeded2:false,seeded3:false,perTick1:false,workouts:[],rescue:0,fast:[],fastH:8,undo:[]});
 
 /* walidacja: tylko znane pola i typy (import z zewnątrz) */
 function clean(d){
@@ -557,7 +557,7 @@ function clean(d){
  s.yoga=arr(d.yoga).map(e=>({...base(e),min:opt(e.min,1440)}));
  s.workouts=arr(d.workouts).filter(w=>w&&/^\d{4}-\d\d-\d\d$/.test(w.date)).map(w=>({date:w.date,min:Math.min(1440,Math.max(0,+w.min||0)),kcal:Math.min(20000,Math.max(0,+w.kcal||0))}));
  s.protein=arr(d.protein).map(e=>({...base(e),g:opt(e.g,500)})).filter(e=>e.g);
- s.seeded=!!d.seeded;s.seeded2=!!d.seeded2;s.seeded3=!!d.seeded3;s.rescue=num(d.rescue,1e6)||0;
+ s.seeded=!!d.seeded;s.seeded2=!!d.seeded2;s.seeded3=!!d.seeded3;s.perTick1=!!d.perTick1;s.rescue=num(d.rescue,1e6)||0;
  s.fastH=d.fastH===10?10:8;
  s.fast=arr(d.fast).filter(f=>f&&+f.t0>0&&date(f.date)).slice(-120).map(f=>({id:uid(f.id)||newId('f'),date:f.date,t0:+f.t0,h:f.h===10?10:8,ts:+f.ts||0,...(+f.end>0?{end:+f.end}:{}),...(f.off?{off:true}:{})}));
  return s;
@@ -644,12 +644,23 @@ function sync(){
    all.forEach(e=>{if(!e.auto){if(e.d&&want.includes(e.d))e.off=true;else delete e.off}});
    const live=all.filter(e=>!e.off);
    const holder=live.length>=m.target?(live.find(e=>e.exp)||live[m.target-1]):null;
-   all.forEach(e=>e.exp=e===holder?m.exp:0);
+   all.forEach(e=>e.exp=0);
+   if(m.perTick)live.slice(0,m.target).forEach(e=>e.exp=m.exp);else if(holder)holder.exp=m.exp;
   }
  }
 }
 const FIELDS=[['weight','Waga','kg'],['waist','Talia','cm'],['hips','Biodra','cm'],['thigh','Udo','cm'],['arm','Ramię','cm'],['bf','BF','%']];
 let S, saveWarned=false, loadFailed=false;
+/* siłownia, harfa i rozdziały: EXP za każde odhaczenie, także za te już zrobione w tym tygodniu */
+function perTickOnce(){
+ if(S.perTick1)return;S.perTick1=true;
+ for(const[id,total,each]of[['w-chinski',800,300],['w-silownia',800,300],['w-harfa',800,200],['w-rozdzialy',500,100]]){
+  const m=S.missions.find(x=>x.id===id&&x.type==='weekly');
+  if(!m||m.target<2||(m.perTick&&m.exp!==total))continue;
+  m.perTick=true;m.exp=m.exp===total?each:Math.round(m.exp/m.target);
+  let n=0;S.ledger.forEach(e=>{if(e.mid===id&&e.type==='weekly'&&e.key===weekKey()&&!e.off)e.exp=n++<m.target?m.exp:0});
+ }
+}
 function load(){
  let raw=null;
  try{raw=localStorage.getItem(KEY);S=raw?clean(JSON.parse(raw)):fresh();if(raw)S.undo=JSON.parse(raw).undo||[]}
@@ -657,6 +668,7 @@ function load(){
  seed();
  seedMore();
  seedPost();
+ perTickOnce();
  S.missions.forEach(m=>{if(m.id==='m-post'&&(m.name==='Smutek Pierożka'||m.name==='Post Długowiecznego Mnicha'))m.name='Długowieczność Mnicha'});
  finishFast();
  save();
@@ -737,7 +749,7 @@ function tickSynced(m,dir,day){
  if(have.some(e=>e.d===day))return toast('Ten dzień jest już policzony.');
  snapshot();S.ledger.push({mid:m.id,type:'weekly',key:weekKey(day),exp:0,d:day});save();render();
  const got=totalExp()-exp;
- toast(ticks(m,day).length===have.length?'Ten dzień jest już policzony z Kuźni.':got?`+${got} EXP. Wyprawa zaliczona!`:weekRaw(day)>CAP&&ticks(m,day).length>=m.target?'Limit tygodnia pełny. Nadwyżka przepada.':`Postęp ${ticks(m,day).length}/${m.target}.`);
+ toast(ticks(m,day).length===have.length?'Ten dzień jest już policzony z Kuźni.':got?`+${got} EXP. ${ticks(m,day).length>=m.target?'Wyprawa zaliczona!':`Postęp ${ticks(m,day).length}/${m.target}.`}`:weekRaw(day)>CAP&&ticks(m,day).length>=m.target?'Limit tygodnia pełny. Nadwyżka przepada.':`Postęp ${ticks(m,day).length}/${m.target}.`);
  if(level()>before)levelUp(before);
 }
 const pick=a=>a[Math.random()*a.length|0];
